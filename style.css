@@ -1,0 +1,311 @@
+/* Color Palette */
+:root {
+    --bg-color: #f8fafc; /* Very light grey */
+    --primary-blue: #3b82f6;
+    --primary-blue-hover: #2563eb;
+    --primary-orange: #f97316;
+    --primary-orange-hover: #ea580c;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --card-back: #ffffff;
+    --card-front: #3b82f6; /* Blue for matched/flipped state */
+    --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    max-width: 600px;
+    width: 100%;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: rgba(15, 23, 42, 0.05);
+}
+
+.icon-btn:active {
+    transform: scale(0.9);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-box .label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stat-box .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+}
+
+.btn {
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background-color: var(--primary-orange-hover);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    perspective: 1000px;
+}
+
+.card {
+    width: 90px;
+    height: 90px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.card.match {
+    transform: rotateY(180deg);
+    cursor: default;
+}
+
+.card-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 2.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.card-back {
+    background-color: var(--card-back);
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+}
+
+.card-back::after {
+    content: '?';
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 2.5rem;
+}
+
+.card-front {
+    background-color: var(--card-front);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.card.match .card-front {
+    background-color: var(--primary-orange);
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    color: var(--primary-blue);
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.modal-content .value {
+    color: var(--primary-orange);
+    font-weight: 700;
+}
+
+/* Start Screen Styles */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    /* Smooth fade and zoom out animation */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.start-screen.hide {
+    opacity: 0;
+    transform: scale(1.05); /* Zooms out slightly as it fades */
+    pointer-events: none;
+}
+
+.start-content {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%;
+    transform: translateY(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.start-screen.hide .start-content {
+    transform: translateY(-20px);
+}
+
+.start-content h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2.8rem;
+}
+
+.start-content p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-large {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+    width: 100%;
+}
+
+@media (max-width: 500px) {
+    .card {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
